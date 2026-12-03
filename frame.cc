@@ -1308,12 +1308,10 @@ void frame_window::set_fullscreen(bool set)
 void frame_window::send_configure_notify()
 {
 	cfg_style * cfg = config::style + w_style;
-	int x = w_x;
-	int y = w_y;
+	int x = w_x + cfg->left;
+	int y = w_y + cfg->top;
 	uint w = w_width - (cfg->left + cfg->right);
 	uint h = (w_height + w_shade) - (cfg->top + cfg->bottom);
-
-	revert_position(w_hints->win_gravity, &x, &y, cfg);
 
 	Window cwin = client.id();
 	XEvent xev = {};
