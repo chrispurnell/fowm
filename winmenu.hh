@@ -3,7 +3,7 @@
 
 #include "action.hh"
 
-class winmenu_action : public menu_action
+class winmenu_action final : public menu_action
 {
 public:
 	static winmenu_action instance;

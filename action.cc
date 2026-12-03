@@ -13,7 +13,7 @@
 namespace
 {
 
-class exec_action : public action
+class exec_action final : public action
 {
 private:
 	static exec_action * first;
@@ -54,7 +54,7 @@ public:
 
 exec_action * exec_action::first = nullptr;
 
-class send_action : public action
+class send_action final : public action
 {
 private:
 	static send_action * first;
@@ -96,7 +96,7 @@ public:
 
 send_action * send_action::first = nullptr;
 
-class goto_action : public action
+class goto_action final : public action
 {
 private:
 	static goto_action * first;
@@ -140,7 +140,7 @@ goto_action * goto_action::first = nullptr;
 
 // frame actions
 
-class raise_action : public action
+class raise_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -155,7 +155,7 @@ public:
 }
 act_raise;
 
-class lower_action : public action
+class lower_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -170,7 +170,7 @@ public:
 }
 act_lower;
 
-class raise_lower_action : public action
+class raise_lower_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -185,7 +185,7 @@ public:
 }
 act_raise_lower;
 
-class maximize_action : public action
+class maximize_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -200,7 +200,7 @@ public:
 }
 act_maximize;
 
-class maximize_horiz_action : public action
+class maximize_horiz_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -215,7 +215,7 @@ public:
 }
 act_maximize_horiz;
 
-class maximize_vert_action : public action
+class maximize_vert_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -230,7 +230,7 @@ public:
 }
 act_maximize_vert;
 
-class shade_action : public action
+class shade_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -245,7 +245,7 @@ public:
 }
 act_shade;
 
-class unshade_action : public action
+class unshade_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -260,7 +260,7 @@ public:
 }
 act_unshade;
 
-class toggle_shade_action : public action
+class toggle_shade_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -275,7 +275,7 @@ public:
 }
 act_toggle_shade;
 
-class stick_action : public action
+class stick_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -290,7 +290,7 @@ public:
 }
 act_stick;
 
-class unstick_action : public action
+class unstick_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -305,7 +305,7 @@ public:
 }
 act_unstick;
 
-class toggle_sticky_action : public action
+class toggle_sticky_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -320,7 +320,7 @@ public:
 }
 act_toggle_sticky;
 
-class set_border_action : public action
+class set_border_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -335,7 +335,7 @@ public:
 }
 act_set_border;
 
-class unset_border_action : public action
+class unset_border_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -350,7 +350,7 @@ public:
 }
 act_unset_border;
 
-class toggle_border_action : public action
+class toggle_border_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -365,7 +365,7 @@ public:
 }
 act_toggle_border;
 
-class set_titlebar_action : public action
+class set_titlebar_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -380,7 +380,7 @@ public:
 }
 act_set_titlebar;
 
-class unset_titlebar_action : public action
+class unset_titlebar_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -395,7 +395,7 @@ public:
 }
 act_unset_titlebar;
 
-class toggle_titlebar_action : public action
+class toggle_titlebar_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -410,7 +410,7 @@ public:
 }
 act_toggle_titlebar;
 
-class decor_none_action : public action
+class decor_none_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -425,7 +425,7 @@ public:
 }
 act_decor_none;
 
-class decor_no_title_action : public action
+class decor_no_title_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -440,7 +440,7 @@ public:
 }
 act_decor_no_title;
 
-class decor_no_border_action : public action
+class decor_no_border_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -455,7 +455,7 @@ public:
 }
 act_decor_no_border;
 
-class decor_norm_action : public action
+class decor_norm_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -470,7 +470,7 @@ public:
 }
 act_decor_norm;
 
-class toggle_decor_action : public action
+class toggle_decor_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -485,7 +485,7 @@ public:
 }
 act_toggle_decor;
 
-class send_next_action : public action
+class send_next_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -500,7 +500,7 @@ public:
 }
 act_send_next;
 
-class send_prev_action : public action
+class send_prev_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -515,7 +515,7 @@ public:
 }
 act_send_prev;
 
-class iconify_action : public action
+class iconify_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -530,7 +530,7 @@ public:
 }
 act_iconify;
 
-class close_action : public action
+class close_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -545,7 +545,7 @@ public:
 }
 act_close;
 
-class kill_action : public action
+class kill_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window * win) override
@@ -562,7 +562,7 @@ act_kill;
 
 // motion actions
 
-class move_action : public action
+class move_action final : public action
 {
 private:
 	int a_x = 0, a_y = 0;
@@ -596,7 +596,7 @@ public:
 }
 act_move;
 
-class resize_action : public action
+class resize_action final : public action
 {
 private:
 	int a_x1 = 0, a_y1 = 0;
@@ -712,7 +712,7 @@ act_resize;
 
 // other actions
 
-class circulate_up_action : public action
+class circulate_up_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
@@ -727,7 +727,7 @@ public:
 }
 act_circulate_up;
 
-class circulate_down_action : public action
+class circulate_down_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
@@ -742,7 +742,7 @@ public:
 }
 act_circulate_down;
 
-class close_menus_action : public action
+class close_menus_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
@@ -757,7 +757,7 @@ public:
 }
 act_close_menus;
 
-class goto_next_action : public action
+class goto_next_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
@@ -772,7 +772,7 @@ public:
 }
 act_goto_next;
 
-class goto_prev_action : public action
+class goto_prev_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
@@ -787,7 +787,7 @@ public:
 }
 act_goto_prev;
 
-class exit_action : public action
+class exit_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
@@ -802,7 +802,7 @@ public:
 }
 act_exit;
 
-class restart_action : public action
+class restart_action final : public action
 {
 public:
 	void key_event(XKeyEvent *, frame_window *) override
